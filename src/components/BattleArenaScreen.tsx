@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Mic, Square, Zap, Loader2, Upload, MessageSquare, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Mic, Square, Zap, Loader2, Upload, MessageSquare, Image as ImageIcon, SwitchCamera } from 'lucide-react';
 import { Emotion, SubtitleSegment, StyleConfig, FighterTheme } from '@/types';
 import { generateSubtitlesFromAudio } from '@/services/gemini';
 import { StyleSelector } from './StyleSelector';
@@ -32,6 +32,8 @@ export const BattleArenaScreen: React.FC<{
     const [audioVolume, setAudioVolume] = useState(0);
     const [simulatedEmotion, setSimulatedEmotion] = useState<Emotion>('neutral');
     const [timer, setTimer] = useState(0);
+    const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
+    const [isSwitchingCamera, setIsSwitchingCamera] = useState(false);
     const { currentTheme } = useStyle();
 
     const audioContextRef = useRef<AudioContext | null>(null);
@@ -115,52 +117,69 @@ export const BattleArenaScreen: React.FC<{
         return () => { active = false; };
     }, [bgSwap]);
 
-    useEffect(() => {
-        async function setupMedia() {
-            try {
-                const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-                streamRef.current = mediaStream;
-                setStream(mediaStream);
-                if (videoRef.current) {
-                    videoRef.current.srcObject = mediaStream;
-                    videoRef.current.play().catch(() => {});
-                }
-
-                // Sync canvas size
-                if (canvasRef.current && videoRef.current) {
-                    canvasRef.current.width = 640; // Standard resolution
-                    canvasRef.current.height = 480;
-                }
-
-                const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-                audioContextRef.current = audioContext;
-                const analyser = audioContext.createAnalyser();
-                analyser.fftSize = 256;
-                analyserRef.current = analyser;
-
-                const source = audioContext.createMediaStreamSource(mediaStream);
-                source.connect(analyser);
-
-                const dataArray = new Uint8Array(analyser.frequencyBinCount);
-                const updateVolume = () => {
-                    analyser.getByteFrequencyData(dataArray);
-                    const sum = dataArray.reduce((a, b) => a + b, 0);
-                    const average = sum / dataArray.length;
-                    const normalized = Math.min(1, average / 80);
-                    setAudioVolume(normalized);
-
-                    if (normalized > 0.6) setSimulatedEmotion('anger');
-                    else if (normalized > 0.3) setSimulatedEmotion('hype');
-                    else setSimulatedEmotion('neutral');
-
-                    animationFrameRef.current = requestAnimationFrame(updateVolume);
-                };
-                updateVolume();
-            } catch (err) {
-                console.error("Media setup failed", err);
+    const startCamera = async (facing: 'user' | 'environment') => {
+        try {
+            const mediaStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: facing },
+                audio: true,
+            });
+            streamRef.current = mediaStream;
+            setStream(mediaStream);
+            if (videoRef.current) {
+                videoRef.current.srcObject = mediaStream;
+                videoRef.current.play().catch(() => {});
             }
+
+            if (canvasRef.current) {
+                canvasRef.current.width = 640;
+                canvasRef.current.height = 480;
+            }
+
+            // Reset audio analyser with the new stream
+            if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
+            if (audioContextRef.current) audioContextRef.current.close();
+
+            const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+            audioContextRef.current = audioContext;
+            const analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            analyserRef.current = analyser;
+
+            const source = audioContext.createMediaStreamSource(mediaStream);
+            source.connect(analyser);
+
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            const updateVolume = () => {
+                analyser.getByteFrequencyData(dataArray);
+                const sum = dataArray.reduce((a, b) => a + b, 0);
+                const average = sum / dataArray.length;
+                const normalized = Math.min(1, average / 80);
+                setAudioVolume(normalized);
+
+                if (normalized > 0.6) setSimulatedEmotion('anger');
+                else if (normalized > 0.3) setSimulatedEmotion('hype');
+                else setSimulatedEmotion('neutral');
+
+                animationFrameRef.current = requestAnimationFrame(updateVolume);
+            };
+            updateVolume();
+        } catch (err) {
+            console.error("Media setup failed", err);
         }
-        setupMedia();
+    };
+
+    const switchCamera = async () => {
+        if (isSwitchingCamera || isRecording) return;
+        setIsSwitchingCamera(true);
+        streamRef.current?.getTracks().forEach(t => t.stop());
+        const next = facingMode === 'user' ? 'environment' : 'user';
+        setFacingMode(next);
+        await startCamera(next);
+        setIsSwitchingCamera(false);
+    };
+
+    useEffect(() => {
+        startCamera('user');
         return () => {
             streamRef.current?.getTracks().forEach(t => t.stop());
             if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
@@ -349,6 +368,15 @@ export const BattleArenaScreen: React.FC<{
                         title="Toggle KOF Stage"
                     >
                         <ImageIcon className={`w-6 h-6 ${bgSwap ? 'text-black' : 'text-slate-400 group-hover:text-white'}`} />
+                    </button>
+
+                    <button
+                        onClick={switchCamera}
+                        disabled={isRecording || isSwitchingCamera}
+                        className="p-4 rounded-full bg-slate-800 border border-slate-600 hover:border-white hover:bg-slate-700 transition-all group disabled:opacity-30 disabled:cursor-not-allowed"
+                        title={facingMode === 'user' ? 'Switch to rear camera' : 'Switch to front camera'}
+                    >
+                        <SwitchCamera className={`w-6 h-6 ${isSwitchingCamera ? 'animate-spin text-brand-orange' : 'text-slate-400 group-hover:text-white'}`} />
                     </button>
                 </div>
             </div>
