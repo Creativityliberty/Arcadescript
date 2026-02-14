@@ -39,6 +39,7 @@ export const BattleArenaScreen: React.FC<{
     const animationFrameRef = useRef<number | null>(null);
     const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
     const segmentationRef = useRef<any>(null);
+    const streamRef = useRef<MediaStream | null>(null);
 
     useEffect(() => {
         // Dynamic load of MediaPipe script
@@ -118,8 +119,12 @@ export const BattleArenaScreen: React.FC<{
         async function setupMedia() {
             try {
                 const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                streamRef.current = mediaStream;
                 setStream(mediaStream);
-                if (videoRef.current) videoRef.current.srcObject = mediaStream;
+                if (videoRef.current) {
+                    videoRef.current.srcObject = mediaStream;
+                    videoRef.current.play().catch(() => {});
+                }
 
                 // Sync canvas size
                 if (canvasRef.current && videoRef.current) {
@@ -157,7 +162,7 @@ export const BattleArenaScreen: React.FC<{
         }
         setupMedia();
         return () => {
-            stream?.getTracks().forEach(t => t.stop());
+            streamRef.current?.getTracks().forEach(t => t.stop());
             if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
             if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
         };
