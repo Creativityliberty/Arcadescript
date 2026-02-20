@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "title": "ArcadeScript - Daily Missions Platform",
+  "canonicalUrl": "https://arcadescript.com",
+  "meta": {
+    "datePublished": "2025-02-20T22:00:00.000Z",
+    "author": "ArcadeScript Team",
+    "publisher": {
+      "name": "ArcadeScript",
+      "logo": {
+        "url": "https://arcadescript.com/logo.png",
+        "width": 200,
+        "height": 200
+      }
+    },
+    "description": "Transform your daily tasks into engaging missions"
+  },
+  "pages": [
+    {
+      "annotation": "Title Page",
+      "layers": [
+        {
+          "type": "container",
+          "styles": {
+            "backgroundColor": "#1a1a2e"
+          }
+        },
+        {
+          "type": "container",
+          "styles": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "alignItems": "center",
+            "textAlign": "center",
+            "padding": 60
+          },
+          "elements": [
+            {
+              "type": "heading1",
+              "text": "ArcadeScript",
+              "styles": {
+                "color": "#00d4ff",
+                "fontSize": 72,
+                "fontWeight": "bold",
+                "marginBottom": 20
+              }
+            },
+            {
+              "type": "heading2",
+              "text": "Daily Missions Platform",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 36,
+                "marginBottom": 40
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "Transform your daily tasks into engaging missions",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "annotation": "Features Page 1: Mission Creation",
+      "layers": [
+        {
+          "type": "container",
+          "styles": {
+            "backgroundColor": "#16213e"
+          }
+        },
+        {
+          "type": "container",
+          "styles": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "padding": 80
+          },
+          "elements": [
+            {
+              "type": "heading2",
+              "text": "Create Your Missions",
+              "styles": {
+                "color": "#00d4ff",
+                "fontSize": 48,
+                "fontWeight": "bold",
+                "marginBottom": 30
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "✓ Define objectives and tasks",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 28,
+                "marginBottom": 15
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "✓ Set priorities and deadlines",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 28,
+                "marginBottom": 15
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "✓ Track progress in real-time",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 28
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "annotation": "Features Page 2: DAG Visualization",
+      "layers": [
+        {
+          "type": "container",
+          "styles": {
+            "backgroundColor": "#0f3460"
+          }
+        },
+        {
+          "type": "container",
+          "styles": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "padding": 80
+          },
+          "elements": [
+            {
+              "type": "heading2",
+              "text": "Visualize Dependencies",
+              "styles": {
+                "color": "#00d4ff",
+                "fontSize": 48,
+                "fontWeight": "bold",
+                "marginBottom": 30
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "See how your tasks connect with interactive DAG visualization",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 28,
+                "marginBottom": 20
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "🔍 Interactive graph exploration",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24,
+                "marginBottom": 10
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "🎯 Identify critical paths",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24,
+                "marginBottom": 10
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "⚡ Optimize task ordering",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "annotation": "Features Page 3: Mission Recap",
+      "layers": [
+        {
+          "type": "container",
+          "styles": {
+            "backgroundColor": "#1a1a2e"
+          }
+        },
+        {
+          "type": "container",
+          "styles": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "padding": 80
+          },
+          "elements": [
+            {
+              "type": "heading2",
+              "text": "Review Your Success",
+              "styles": {
+                "color": "#00d4ff",
+                "fontSize": 48,
+                "fontWeight": "bold",
+                "marginBottom": 30
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "Comprehensive mission recap with:",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 28,
+                "marginBottom": 20
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "📊 Completion statistics",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24,
+                "marginBottom": 10
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "⏱️ Time tracking",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24,
+                "marginBottom": 10
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "📸 Visual snapshots",
+              "styles": {
+                "color": "#cccccc",
+                "fontSize": 24
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "annotation": "Call to Action",
+      "layers": [
+        {
+          "type": "container",
+          "styles": {
+            "backgroundLinearGradient": {
+              "direction": "135deg",
+              "stops": [
+                {
+                  "color": "#00d4ff",
+                  "distance": "0%"
+                },
+                {
+                  "color": "#0f3460",
+                  "distance": "100%"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "container",
+          "styles": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "alignItems": "center",
+            "textAlign": "center",
+            "padding": 80
+          },
+          "elements": [
+            {
+              "type": "heading1",
+              "text": "Start Your Mission",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 64,
+                "fontWeight": "bold",
+                "marginBottom": 30,
+                "textShadow": [
+                  {
+                    "offset": {
+                      "x": 2,
+                      "y": 2
+                    },
+                    "blurRadius": 10,
+                    "color": "rgba(0, 0, 0, 0.5)"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "paragraph",
+              "text": "Transform your productivity today",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 32,
+                "marginBottom": 40
+              }
+            },
+            {
+              "type": "heading3",
+              "text": "arcadescript.com",
+              "styles": {
+                "color": "#ffffff",
+                "fontSize": 36,
+                "fontWeight": "bold"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "defaultStyles": {
+    "heading": {
+      "fontFamily": "sans-serif",
+      "fontWeight": "bold"
+    },
+    "heading1": {
+      "fontFamily": "sans-serif",
+      "fontWeight": "bold"
+    },
+    "heading2": {
+      "fontFamily": "sans-serif",
+      "fontWeight": "bold"
+    },
+    "heading3": {
+      "fontFamily": "sans-serif",
+      "fontWeight": "bold"
+    },
+    "paragraph": {
+      "fontFamily": "sans-serif"
+    }
+  }
+}
